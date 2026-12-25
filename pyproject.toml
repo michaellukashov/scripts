@@ -1,0 +1,32 @@
+[project]
+name = "scripts"
+version = "0.1.0"
+description = "Personal Windows scripts workspace (githelpers CLI and standalone utilities)"
+requires-python = ">=3.10"
+
+[tool.ty.analysis]
+respect-type-ignore-comments = true
+
+[tool.ty.environment]
+python-version = "3.13"
+python-platform = "win32"
+
+[tool.ty.src]
+include = ["githelpers.py", "tests"]
+
+[tool.ty.rules]
+possibly-missing-attribute = "error"
+possibly-unresolved-reference = "error"
+division-by-zero = "warn"
+unused-ignore-comment = "warn"
+
+[tool.ty.terminal]
+output-format = "full"
+error-on-warning = false
+
+[[tool.ty.overrides]]
+include = ["tests/**"]
+
+[tool.ty.overrides.rules]
+possibly-unresolved-reference = "warn"
+
